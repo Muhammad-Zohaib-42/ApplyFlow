@@ -3,7 +3,7 @@ import Link from "next/link"
 
 const Header = () => {
   return (
-    <header className="bg-background fixed top-0 left-0 w-full p-4 flex items-center justify-between">
+    <header className="bg-background fixed top-0 left-0 w-full p-4 h-16 flex items-center justify-between">
       <Link href="/" className="flex items-center">
         <Image src="/logo.svg" alt="apply flow logo" height="50" width="50" />
         <span className="text-2xl font-bold text-primary">ApplyFlow</span>

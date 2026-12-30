@@ -3,10 +3,15 @@
 :root {
   --background: #FEFDFC;
   --sidebar: #F9F7F6;
+
   --surface: #FFFFFF;
   --surface-hover: #F9F7F6;
   --surface-selected: #FFEFE5;
+  --surface-selected-foreground: #C93627;
+
   --nav-hover: #25221e12;
+  --nav-active: #FFEFE5;
+  --nav-active-foreground: #E34432;
 
   --foreground: #25221E;
   --muted: #6F6D6A;
@@ -15,14 +20,46 @@
   --primary: #E34432;
   --primary-hover: #C93627;
   --primary-foreground: #FFFFFF;
+
+  --edit-hover: #E8F0FE;
+  --edit-hover-foreground: #2563EB;
+
+  --delete-hover: #FEECEC;
+  --delete-hover-foreground: #DC2626;
+
+  /* Saved */
+  --status-saved-bg: #F1F0EE;
+  --status-saved-foreground: #625E59;
+
+  /* Applied */
+  --status-applied-bg: #E8F0FE;
+  --status-applied-foreground: #2563EB;
+
+  /* Interview */
+  --status-interview-bg: #F3EAFE;
+  --status-interview-foreground: #9333EA;
+
+  /* Offer */
+  --status-offer-bg: #E5F5EB;
+  --status-offer-foreground: #15803D;
+
+  /* Rejected */
+  --status-rejected-bg: #FEECEC;
+  --status-rejected-foreground: #DC2626;
 }
 
 .dark {
   --background: #1C1B1A;
   --sidebar: #252321;
+
   --surface: #252321;
   --surface-hover: #302D2A;
   --surface-selected: #452B25;
+  --surface-selected-foreground: #F06452;
+
+  --nav-hover: #FFFFFF12;
+  --nav-active: #452B25;
+  --nav-active-foreground: #F06452;
 
   --foreground: #F4F1ED;
   --muted: #AAA49E;
@@ -31,15 +68,46 @@
   --primary: #F06452;
   --primary-hover: #E34432;
   --primary-foreground: #FFFFFF;
+
+  --edit-hover: #26364F;
+  --edit-hover-foreground: #93B4F5;
+
+  --delete-hover: #482727;
+  --delete-hover-foreground: #F87171;
+
+  /* Saved */
+  --status-saved-bg: #35322F;
+  --status-saved-foreground: #C4BFB8;
+
+  /* Applied */
+  --status-applied-bg: #26364F;
+  --status-applied-foreground: #93B4F5;
+
+  /* Interview */
+  --status-interview-bg: #3B2B50;
+  --status-interview-foreground: #C4A1F5;
+
+  /* Offer */
+  --status-offer-bg: #243D30;
+  --status-offer-foreground: #86D6A3;
+
+  /* Rejected */
+  --status-rejected-bg: #482727;
+  --status-rejected-foreground: #F87171;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-sidebar: var(--sidebar);
+
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
   --color-surface-selected: var(--surface-selected);
+  --color-surface-selected-foreground: var(--surface-selected-foreground);
+
   --color-nav-hover: var(--nav-hover);
+  --color-nav-active: var(--nav-active);
+  --color-nav-active-foreground: var(--nav-active-foreground);
 
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -51,6 +119,27 @@
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-edit-hover: var(--edit-hover);
+  --color-edit-hover-foreground: var(--edit-hover-foreground);
+
+  --color-delete-hover: var(--delete-hover);
+  --color-delete-hover-foreground: var(--delete-hover-foreground);
+
+  --color-status-saved: var(--status-saved-bg);
+  --color-status-saved-foreground: var(--status-saved-foreground);
+
+  --color-status-applied: var(--status-applied-bg);
+  --color-status-applied-foreground: var(--status-applied-foreground);
+
+  --color-status-interview: var(--status-interview-bg);
+  --color-status-interview-foreground: var(--status-interview-foreground);
+
+  --color-status-offer: var(--status-offer-bg);
+  --color-status-offer-foreground: var(--status-offer-foreground);
+
+  --color-status-rejected: var(--status-rejected-bg);
+  --color-status-rejected-foreground: var(--status-rejected-foreground);
 }
 
 body {
