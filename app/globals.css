@@ -16,6 +16,7 @@
   --foreground: #25221E;
   --muted: #6F6D6A;
   --border: #D7D6D4;
+  --border-focus: #E34432;
 
   --primary: #E34432;
   --primary-hover: #C93627;
@@ -64,6 +65,7 @@
   --foreground: #F4F1ED;
   --muted: #AAA49E;
   --border: #403B37;
+  --border-focus: #F06452;
 
   --primary: #F06452;
   --primary-hover: #E34432;
@@ -112,6 +114,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-focus: var(--border-focus);
 
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
