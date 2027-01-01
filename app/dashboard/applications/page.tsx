@@ -2,62 +2,17 @@
 
 import ApplicationsTableRow from "@/components/ApplicationsTableRow";
 import Modal from "@/components/Modal";
-import {Search, Plus, Loader} from "lucide-react"
+import {Search, Plus} from "lucide-react"
 import { useState } from "react";
-
-const applications = [
-  {
-    id: "1",
-    companyName: "Google",
-    companyLocation: "Mountain View, CA",
-    jobTitle: "Frontend Developer Intern",
-    jobStatus: "interview",
-    appliedAt: "Dec 24, 2026",
-  },
-  {
-    id: "2",
-    companyName: "Microsoft",
-    companyLocation: "Redmond, WA",
-    jobTitle: "Software Engineer",
-    jobStatus: "applied",
-    appliedAt: "Dec 22, 2026",
-  },
-  {
-    id: "4",
-    companyName: "Amazon",
-    companyLocation: "Seattle, WA",
-    jobTitle: "Full Stack Developer Intern",
-    jobStatus: "rejected",
-    appliedAt: "Dec 18, 2026",
-  },
-  {
-    id: "5",
-    companyName: "Netflix",
-    companyLocation: "Los Gatos, CA",
-    jobTitle: "Frontend Engineer",
-    jobStatus: "offer",
-    appliedAt: "Dec 15, 2026",
-  },
-  {
-    id: "6",
-    companyName: "Stripe",
-    companyLocation: "San Francisco, CA",
-    jobTitle: "Backend Developer",
-    jobStatus: "applied",
-    appliedAt: "Dec 12, 2026",
-  },
-  {
-    id: "7",
-    companyName: "Vercel",
-    companyLocation: "Remote",
-    jobTitle: "Junior Full Stack Developer",
-    jobStatus: "interview",
-    appliedAt: "Dec 10, 2026",
-  }
-];
+import ApplicationsForm from "@/components/ApplicationsForm"
+import {useGetApplicationsQuery} from "@/store/api/applicationsApi"
+import {BriefcaseBusiness} from "lucide-react"
 
 const Page = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const shimmer = "animate-pulse rounded-md bg-surface-hover";
+
+  const {data, isLoading} = useGetApplicationsQuery()
 
   return (
     <div className="flex flex-col overflow-y-hidden">
@@ -76,59 +31,14 @@ const Page = () => {
             <span>Add Application</span>
           </button>
           {
-            isModalOpen && <Modal onClose={() => setIsModalOpen(false)}>
-              <form className="flex flex-col gap-2">
-                <div className="flex flex-col gap-0.5">
-                  <label htmlFor="company-name">Company Name</label>
-                  <input className="border border-border outline-none focus:border-focus py-1 px-2 rounded-md" type="text" id="company-name" placeholder="Enter company name" />
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <label htmlFor="company-location">Company Location</label>
-                  <input className="border border-border outline-none focus:border-focus py-1 px-2 rounded-md" type="text" id="company-location" placeholder="Enter company location e.g., San Francisco, CA, Remote" />
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <label htmlFor="job-title">Job Title</label>
-                  <input className="border border-border outline-none focus:border-focus py-1 px-2 rounded-md" type="text" id="job-title" placeholder="Enter job title" />
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <label htmlFor="job-description">Job Description</label>
-                  <textarea className="border border-border outline-none focus:border-focus py-1 px-2 rounded-md" id="job-description" placeholder="Enter job description" />
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <label htmlFor="job-status">Job Status</label>
-                  <select className="border border-border outline-none focus:border-focus py-1 px-2 rounded-md" id="job-status">
-                    <option value="saved">Saved</option>
-                    <option value="applied">Applied</option>
-                    <option value="interview">Interview</option>
-                    <option value="offer">Offer</option>
-                    <option value="rejected">Rejected</option>
-                  </select>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <label htmlFor="job-source">Job Source</label>
-                  <input className="border border-border outline-none focus:border-focus py-1 px-2 rounded-md" type="text" id="job-source" placeholder="Enter job source e.g., LinkedIn, Company Website" />
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <label htmlFor="job-url">Job URL</label>
-                  <input className="border border-border outline-none focus:border-focus py-1 px-2 rounded-md" type="text" id="job-url" placeholder="Enter job URL" />
-                </div>
-                <div className="flex items-center justify-end gap-2 mt-2">
-                  <button onClick={() => setIsModalOpen(false)} className="px-3.5 py-2 rounded-lg transition-all duration-300 hover:bg-nav-hover cursor-pointer">Cancel</button>
-                  <button className="px-3.5 py-2 rounded-lg bg-primary hover:bg-primary-hover transition-all duration-300 text-primary-foreground cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1 group">
-                    <Loader className="hidden group-disabled:block group-disabled:animate-spin" size={20} />
-                    <Plus className="group-disabled:hidden" size={20} />
-                    <span>Add Application</span>
-                  </button>
-                </div>
-              </form>
-            </Modal>
+            isModalOpen && <Modal onClose={() => setIsModalOpen(false)}><ApplicationsForm setIsModalOpen={setIsModalOpen} /></Modal>
           }
         </div>
       </div>
-      <div className="border border-border rounded-md overflow-y-scroll mt-8 grow max-h-107.5 scrollbar-none">
-        <table className="w-full rounded-md table-fixed overflow-y-auto max-h-100 scrollbar-none relative">
+      <div className="border border-border rounded-md overflow-y-scroll mt-8 grow h-107.5 max-h-107.5 scrollbar-none">
+        <table className="rounded-md table-fixed overflow-y-auto h-full scrollbar-none relative">
           <thead className="bg-sidebar sticky top-0 left-0 w-full border-b border-border">
-            <tr className="text-muted font-normal text-left">
+            <tr className="w-full text-muted font-normal text-left">
               <th className="px-3 py-4 w-[25%]">Company</th>
               <th className="px-3 py-4 w-[25%]">Role</th>
               <th className="px-3 py-4 w-[15%]">Status</th>
@@ -136,9 +46,52 @@ const Page = () => {
               <th className="px-3 py-4 w-[15%]">Actions</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="h-full w-full bg-red-300">
+            {!isLoading && data.data.length == 0 && <div className="h-full w-full text-center flex flex-col gap-2 items-center justify-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-hover text-muted">
+    <BriefcaseBusiness size={26} strokeWidth={1.5} />
+  </div>
+
+  <div className="space-y-1">
+    <h3 className="text-base font-semibold text-foreground">
+      No applications yet
+    </h3>
+    <p className="max-w-sm text-sm text-muted">
+      Start tracking your job search by adding your first application.
+    </p>
+  </div>
+            </div>}
             {
-              applications.map((application) => <ApplicationsTableRow key={application.id} {...application} />)
+              isLoading ? <div className="w-full">
+  {Array.from({ length: 6 }).map((_, index) => (
+    <div
+      key={index}
+      className="grid grid-cols-[25%_25%_15%_20%_15%] items-center border-b border-border px-4 py-5"
+    >
+      {/* Company + Location */}
+      <div className="flex flex-col gap-2">
+        <div className={`${shimmer} h-4 w-32`} />
+        <div className={`${shimmer} h-3 w-24`} />
+      </div>
+
+      {/* Role */}
+      <div className={`${shimmer} h-4 w-36`} />
+
+      {/* Status */}
+      <div className={`${shimmer} h-6 w-20 rounded-full`} />
+
+      {/* Applied At */}
+      <div className={`${shimmer} h-4 w-24`} />
+
+      {/* Actions */}
+      <div className="flex gap-2">
+        <div className={`${shimmer} h-8 w-8 rounded-md`} />
+        <div className={`${shimmer} h-8 w-8 rounded-md`} />
+      </div>
+    </div>
+  ))}
+</div> :
+              data.data.map((application) => <ApplicationsTableRow key={application.id} {...application} />)
             }
           </tbody>
         </table>
